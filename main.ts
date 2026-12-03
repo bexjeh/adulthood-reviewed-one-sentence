@@ -1,20 +1,20 @@
-// Adulthood, Reviewed in One Sentence — make.fun bounty entry.
+// Adulthood, Reviewed in One Sentence — make.fun bounty entry, batch 3.
 //
-// Writes one sentence (101 characters, 21 words) to /output/entry.txt.
-// The line was chosen from 20 fresh candidates, judged head-to-head on the
-// REAL judge brief's own priority order: review-of-adulthood first, then a
-// real joke from a recognizable adult truth, then a precisely named
-// experience, then store-review voice, then fewest words. The winner is a
-// confession: paying a dentist to be scolded about flossing, then lying to
-// him. Freshness was checked against the live field (5 judged texts):
-// dentist, flossing, $200 and lying-to-a-professional score 0 hits. No rent,
-// no back-hurts-sleeping, no subscription/free-trial, no support-ticket.
+// Writes one sentence (121 characters, 22 words) to /output/entry.txt.
+// Judged on the REAL judge brief's priority order: review-of-adulthood
+// first, then a real joke from a recognizable adult truth, then a precisely
+// named experience, then store-review voice, then fewest words. The winner
+// is a doctor-visit confession: weeks of waiting for a minutes-long visit
+// that ends with age blamed. Freshness checked against the live field
+// (475 sampled entry texts): doctor, clinic, checkup, waiting room,
+// physician, hospital, nurse, receptionist all 0 hits; the generic
+// calendar-appointment trope and the drink-water punchline were avoided.
 // Deterministic: the same bytes on every run.
 
 import { mkdirSync, writeFileSync } from "node:fs";
 
 const ENTRY =
-  "Would not recommend: I pay a dentist $200 twice a year to scold me about flossing, then I lie to him.";
+  "One star: I waited three weeks for a seven-minute visit where the doctor listened to my chest, nodded, and blamed my age.";
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 if (ENTRY.length < 1 || ENTRY.length > 160) throw new Error("entry must be 1-160 characters");
