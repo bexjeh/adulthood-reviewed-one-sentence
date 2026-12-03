@@ -1,20 +1,20 @@
-// Adulthood, Reviewed in One Sentence — make.fun bounty entry, batch 3.
+// Adulthood, Reviewed in One Sentence — make.fun bounty entry, revision 3.
 //
-// Writes one sentence (121 characters, 22 words) to /output/entry.txt.
-// Judged on the REAL judge brief's priority order: review-of-adulthood
-// first, then a real joke from a recognizable adult truth, then a precisely
-// named experience, then store-review voice, then fewest words. The winner
-// is a doctor-visit confession: weeks of waiting for a minutes-long visit
-// that ends with age blamed. Freshness checked against the live field
-// (475 sampled entry texts): doctor, clinic, checkup, waiting room,
-// physician, hospital, nurse, receptionist all 0 hits; the generic
-// calendar-appointment trope and the drink-water punchline were avoided.
-// Deterministic: the same bytes on every run.
+// Writes one sentence (117 characters, 25 words) to /output/entry.txt.
+// Revision 3 drops the r2 doctor-visit line, which scored far below v1:
+// the doctor blaming your age is expected, with no twist and no second
+// beat, while v1's dentist line had the lie as its kicker. R3 takes a
+// new conceit: the narrator has become his father, toolbox and ladder
+// included, only with worse knees. Freshness checked against all 2,769
+// field titles: "toolbox", "ladder" and "become my father" score 0 hits;
+// the plumber-pricing and vacuum-excitement angles were rejected before
+// use because both already exist in the field. Deterministic: the same
+// bytes on every run.
 
 import { mkdirSync, writeFileSync } from "node:fs";
 
 const ENTRY =
-  "One star: I waited three weeks for a seven-minute visit where the doctor listened to my chest, nodded, and blamed my age.";
+  "One star: I now own a toolbox, a ladder, and a fear of the water bill. I have become my father, but with worse knees.";
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 if (ENTRY.length < 1 || ENTRY.length > 160) throw new Error("entry must be 1-160 characters");
